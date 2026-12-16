@@ -116,6 +116,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
   padding: 0;
   overflow: hidden;
 }
+.featured-image { margin: 0 0 1.25rem; }
+/* Crop off the stadium sign above the scoreboard so the board fills the frame */
+.featured-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.1 / 1;
+  object-fit: cover;
+  object-position: 50% 72%;
+  border-radius: 4px;
+}
 .featured-text { padding: 2.25rem; display: flex; flex-direction: column; justify-content: center; }
 .featured .card-title { font-size: 2.25rem; }
 .link-row { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
