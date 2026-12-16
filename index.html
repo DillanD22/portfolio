@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dillan Desai — Portfolio</title>
+  <meta name="description" content="Dillan Desai, data science student at UC San Diego working in baseball and basketball analytics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=Cousine:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -13,96 +14,110 @@
   <!-- ============ HEADER / NAMEPLATE ============ -->
   <header class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">
-        DATA SCIENCE · <img src="assets/ucsd_triton_logo.png" alt="UCSD" class="ucsd-logo">
-      </p>
       <img src="assets/profile-picture.jpg" alt="Dillan Desai" class="profile-photo">
-      <h1 class="name">Dillan Desai</h1>
-      <nav class="hero-links">
-        <a href="assets/Official Internship Resume - Dillan Desai (3).pdf" target="_blank" rel="noopener">Resume</a>
-        <a href="https://github.com/DillanD22" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/dillan-desai-a14b0422a/" target="_blank" rel="noopener">LinkedIn</a>
-      </nav>
+      <div>
+        <p class="eyebrow">
+          DATA SCIENCE · <img src="assets/ucsd_triton_logo.png" alt="UC San Diego" class="ucsd-logo">
+        </p>
+        <h1 class="name">Dillan Desai</h1>
+        <p class="intro">
+          I'm a third-year data science student at UC San Diego, where I work with the baseball and
+          basketball teams. I build models and tools that turn sports data into something coaches
+          and fans can use.
+        </p>
+        <nav class="hero-links" aria-label="Profile links">
+          <a href="assets/Desai_Dillan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a href="https://github.com/DillanD22" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/dillan-desai-a14b0422a/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://medium.com/@dillan.m.desai" target="_blank" rel="noopener">Blog</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <!-- ============ INTRO ============ -->
-  <section class="intro">
-    <p>
-      I'm a data science student going into my junior year at the University of California San Diego. 
-      I really enjoy sports (particularly baseball, basketball, and football) and I am looking to expand 
-      my portfolio of related projects. Below are a couple projects I've worked on — some sports-focused, 
-      some not, all based on questions I sought to answer.
-    </p>
-  </section>
+  <main class="projects" id="projects">
 
-  <!-- ============ PROJECTS ============ -->
-  <section class="projects" id="projects">
+    <!-- FEATURED PROJECT: SMT Data Challenge -->
+    <article class="card featured">
+      <div class="featured-text">
+        <h2 class="card-title">The Hit Zones</h2>
+        <p class="card-meta">2026 SMT Data Challenge</p>
+        <p class="card-desc">
+          Scoreboards can be too crowded with numbers at times. I designed a simpler graphic that splits the field
+          into three zones, showing fans where a batter tends to put the ball. I built it in Python
+          from a season of anonymized minor league tracking data.
+        </p>
+        <p class="card-desc">Change the hitter or the situation to see the zones change.</p>
+        <div class="link-row">
+          <a class="card-link" href="https://github.com/DillanD22/2026-SMT-Data-Challenge-Project" target="_blank" rel="noopener">View on GitHub →</a>
+          <a class="card-link" href="https://github.com/DillanD22/2026-SMT-Data-Challenge-Project/blob/main/team-063-paper.pdf" target="_blank" rel="noopener">Read the Paper →</a>
+        </div>
+      </div>
 
-    <!-- PROJECT CARD 1: SMT Data Challenge -->
-    <article class="card">
-      <h2 class="card-title">SMT Data Challenge</h2>
-      <p class="card-desc">
-        The Hit Zones - Using over a season's worth of anonymized minor league player and ball tracking data,
-        I developed a visualization that illustrates a player's batted-ball history.
-      </p>
-      <a class="card-link" href="https://github.com/DillanD22/2026-SMT-Data-Challenge-Project" target="_blank" rel="noopener">
-        View on GitHub →
-      </a>
+      <!-- Interactive demo: drawn by script.js using made-up batted balls -->
+      <div class="demo">
+        <div class="demo-controls">
+          <label>Hitter
+            <select id="hz-hitter">
+              <option value="pull">Pull hitter (RHB)</option>
+              <option value="spray">All-fields hitter (RHB)</option>
+              <option value="oppo">Opposite-field hitter (RHB)</option>
+            </select>
+          </label>
+          <label>Runners
+            <select id="hz-runners">
+              <option value="all">Any</option>
+              <option value="empty">Bases empty</option>
+              <option value="on">Runners on</option>
+            </select>
+          </label>
+          <label>Inning
+            <select id="hz-inning">
+              <option value="all">Any</option>
+              <option value="early">1 to 6</option>
+              <option value="late">7 to 9</option>
+            </select>
+          </label>
+        </div>
+        <svg id="hz-field" viewBox="0 0 460 380" role="img" aria-labelledby="hz-summary"></svg>
+        <p class="demo-summary" id="hz-summary" aria-live="polite"></p>
+        <p class="demo-note">Sample data made up for this demo, not real players.</p>
+      </div>
     </article>
 
-    <!-- PROJECT CARD 2: Objective or Not -->
+    <!-- PROJECT CARD: Objective or Not -->
     <article class="card">
       <h2 class="card-title">Objective or Not</h2>
+      <p class="card-meta">Recipe ratings analysis</p>
       <p class="card-desc">
-        Using a dataset of over 83,000 recipe ratings, I wanted to explore a central question: 
-        What types of recipes tend to have higher average ratings? Furthermore, do recipes that are tagged 
-        by users as healthy receive a higher average rating than recipes not tagged as healthy?
+        How objective are recipe ratings really? I used data on over 83,000 recipes to compare healthy
+        and non-healthy tags and to attempt to predict ratings from nutrition, steps, and cook time.
       </p>
-      <a class="card-link" href="https://github.com/DillanD22/Objective-Or-Not" target="_blank" rel="noopener">
-        View on GitHub →
-      </a>
+      <a class="card-link" href="https://github.com/DillanD22/Objective-Or-Not" target="_blank" rel="noopener">View on GitHub →</a>
     </article>
 
-    <!-- PROJECT CARD 3: High school research paper -->
+    <!-- PROJECT CARD: Research paper -->
     <article class="card">
       <h2 class="card-title">Rebuilding in the NBA</h2>
+      <p class="card-meta">Research paper</p>
       <p class="card-desc">
-        This study examines the common factors found in unsuccessful rebuilds by using a 
-        collective case study analysis to compare player and front office variables associated 
-        with four unsuccessful and four successful rebuilds within the last fifteen years.
+        Why do some rebuilds fail, while others flourish? I compared player and front office decisions across four
+        unsuccessful and four successful rebuilds across a fifteen-year span.
       </p>
-      <a class="card-link" href="assets/nba-rebuilding-research-paper.pdf" target="_blank" rel="noopener">
-        Read the Paper →
-      </a>
+      <a class="card-link" href="assets/nba-rebuilding-research-paper.pdf" target="_blank" rel="noopener">Read the Paper →</a>
     </article>
 
-    <!-- PROJECT CARD 4: Medium sports blog -->
-    <article class="card">
-      <h2 class="card-title">Medium Sports Blog</h2>
-      <p class="card-desc">
-        My personal blog where I discuss my thoughts on a variety of sports. 
-        Right now, I am sharing my fantasy football takes across a series of articles focused
-        on the NFL season.
-      </p>
-      <a class="card-link" href="https://medium.com/@dillan.m.desai" target="_blank" rel="noopener">
-        Visit the Blog →
-      </a>
-    </article>
-
-    <!-- PROJECT CARD 5: Southern Section Stats Website -->
+    <!-- PROJECT CARD: Southern Section Stats -->
     <article class="card">
       <h2 class="card-title">Southern Section Stats</h2>
+      <p class="card-meta">Founder, 2023 to 2025</p>
       <p class="card-desc">
-        A website I put together a little while back where I tracked and displayed team stats 
-        for over 100 Southern California high school boys basketball teams.
+        A website I started in high school to track and display team stats for over 100
+        Southern California HS boys basketball teams.
       </p>
-      <a class="card-link" href="https://www.southernsectionstats.com/" target="_blank" rel="noopener">
-        Visit the Website →
-      </a>
+      <a class="card-link" href="https://www.southernsectionstats.com/" target="_blank" rel="noopener">Visit the Website →</a>
     </article>
-
-  </section>
+  </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
